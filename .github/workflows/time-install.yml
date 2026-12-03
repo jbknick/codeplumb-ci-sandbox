@@ -1,5 +1,5 @@
 # Timing workflow for the CI install spike. A copy kept here for the record; it runs only in the public sandbox
-# repo (jbknick/gantry-ci-sandbox) as .github/workflows/time-install.yml, never in this repo.
+# repo (jbknick/codeplumb-ci-sandbox) as .github/workflows/time-install.yml, never in this repo.
 name: time-install
 
 on:
@@ -24,9 +24,9 @@ jobs:
       matrix:
         run: [1, 2, 3]
     env:
-      VERSION: "0.1.0"
-      RELEASE_BASE: https://github.com/jbknick/gantry-ci-sandbox/releases/download/v0.1.0-sandbox.2
-      TARBALL_SHA256: d495fcd73f6dfa248ab76a299da36e0da81b6c3fe36c4798ca23bfca36a56b93
+      VERSION: "0.8.0"
+      RELEASE_BASE: https://github.com/jbknick/codeplumb/releases/download/v0.8.0
+      TARBALL_SHA256: da3afcf3a733544aedc6fbface20089ef2343be8ab0bf543c8983edbae778f7e
     steps:
       - name: Pick the pinned repo for this size
         id: pick
@@ -86,19 +86,19 @@ jobs:
 
           do_install() {
             cd "$W/install" || return 1
-            curl -fsSLO "$RELEASE_BASE/gantry-$VERSION.tgz" || return 1
-            curl -fsSLO "$RELEASE_BASE/gantry-$VERSION.tgz.sha256" || return 1
-            echo "$TARBALL_SHA256  gantry-$VERSION.tgz" | sha256sum -c - || return 1
-            sha256sum -c "gantry-$VERSION.tgz.sha256" || return 1
-            tar -xzf "gantry-$VERSION.tgz" || return 1
-            (cd gantry && npm ci --omit=dev --no-audit --no-fund) || return 1
-            ./gantry/bin/gantry --version
+            curl -fsSLO "$RELEASE_BASE/codeplumb-$VERSION.tgz" || return 1
+            curl -fsSLO "$RELEASE_BASE/codeplumb-$VERSION.tgz.sha256" || return 1
+            echo "$TARBALL_SHA256  codeplumb-$VERSION.tgz" | sha256sum -c - || return 1
+            sha256sum -c "codeplumb-$VERSION.tgz.sha256" || return 1
+            tar -xzf "codeplumb-$VERSION.tgz" || return 1
+            (cd codeplumb && npm ci --omit=dev --no-audit --no-fund) || return 1
+            ./codeplumb/bin/codeplumb --version
           }
 
           export W
           export -f do_install
           step install bash -c do_install
-          G="$W/install/gantry/bin/gantry"
+          G="$W/install/codeplumb/bin/codeplumb"
           cd "$GITHUB_WORKSPACE/target"
           ts_files=$(git ls-files | grep -c -E '\.(ts|tsx)$')
           base=$(git rev-parse "$SHA^")

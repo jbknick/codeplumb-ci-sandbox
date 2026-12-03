@@ -1,0 +1,32 @@
+# Tries the pull request comment Action of the CodePlumb repository on pull requests of this sandbox.
+name: codeplumb-comment
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  comment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+    steps:
+      - name: Check out the pull request's head with full history
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+
+      - name: Comment
+        id: codeplumb
+        uses: jbknick/codeplumb/action@main
+        with:
+          version: "0.8.0"
+          sha256: "da3afcf3a733544aedc6fbface20089ef2343be8ab0bf543c8983edbae778f7e"
+
+      - name: Show the result
+        run: echo "comment=${{ steps.codeplumb.outputs.comment }} url=${{ steps.codeplumb.outputs.comment-url }}"

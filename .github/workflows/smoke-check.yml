@@ -1,0 +1,24 @@
+# For jbknick/codeplumb-action@903a92399edac59867e601ae577149cbbdc56bcf from GitHub Marketplace. From jbknick/codeplumb directly, use jbknick/codeplumb/action@v<version> with version and sha256.
+# Least privilege: no write access to pull requests; results show as the CodePlumb check run.
+name: codeplumb-smoke-check
+on:
+  pull_request:
+  pull_request_review:
+    types: [submitted, dismissed]
+
+permissions:
+  contents: read
+  checks: write
+  pull-requests: read
+
+jobs:
+  codeplumb:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: jbknick/codeplumb-action@903a92399edac59867e601ae577149cbbdc56bcf
+        with:
+          mode: check

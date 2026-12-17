@@ -1,3 +1,6 @@
+import type { Post } from "./post.js";
+import { makePost } from "./post.js";
+
 export function slugify(input: string): string {
   const lower = input.toLowerCase().trim();
   const words = lower.split(/[^a-z0-9]+/).filter((w) => w.length > 0);
@@ -12,4 +15,8 @@ export function titleCase(input: string): string {
     .split(" ")
     .map((w) => (w.length > 0 ? w[0]?.toUpperCase() + w.slice(1) : w))
     .join(" ");
+}
+
+export function postSlug(title: string): Post["slug"] {
+  return makePost(title).slug;
 }

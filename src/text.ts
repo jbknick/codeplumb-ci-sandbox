@@ -13,3 +13,7 @@ export function titleCase(input: string): string {
     .map((w) => (w.length > 0 ? w[0]?.toUpperCase() + w.slice(1) : w))
     .join(" ");
 }
+
+export function truncate(input: string, max: number): string {
+  return input.length <= max ? input : input.slice(0, Math.max(0, max - 1)) + "…";
+}
